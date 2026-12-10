@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The base case has no occupied rows, and the first successor places a brick of width one.",
+      "clause": "initial-trajectory",
+      "conclusion": "The recurrence places every positive brick width once and in the order specified in the source.",
+      "definitions": "An empty list represents the empty quadrant. Each list entry records an occupied unit-height row by its width.",
+      "dependencies": "The empty base and successor placement use List and Nat together with the deterministic placeBrick definition.",
+      "hypotheses": "Stage zero starts from the empty quadrant and every subsequent placement uses the next positive width.",
+      "nonvacuity": "The base and successor clauses construct a definite trajectory without any extra input configuration.",
+      "quantifiers": "Each natural stage counts all bricks placed so far, with the next width equal to the successor of the stage.",
+      "scope_and_credit": "The order and initial configuration instantiate the OEIS sequence definition contributed by Christian Perfect.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality permits exact support. The empty wall starts its bottom row and the existing bottom row always accepts an appended brick.",
+      "clause": "highest-supported-placement",
+      "conclusion": "Prepending a width starts a top row. Updating the first eligible existing width places the brick against that row’s right edge.",
+      "definitions": "A row occupies a contiguous interval starting at the vertical axis, so its width encodes its right edge and rows are stored top first.",
+      "dependencies": "The two Lean definitions encode the OEIS Python generator’s tests using top-first storage in place of bottom-first storage.",
+      "hypotheses": "A new top row is supported when its width fits over the previous top row. An existing nonbottom row requires the enlarged width to fit over the row below.",
+      "nonvacuity": "A floor placement is always available if every higher row fails, so each step produces an occupied-width list.",
+      "quantifiers": "At every successor stage the deterministic scan considers the top candidate and then each existing row in descending order.",
+      "scope_and_credit": "The placement rule and supporting generator are in the OEIS entry. The conjecture concerns the sequence obtained from this specific rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty trajectory has zero rows and brick one is the first witness for the bottom row.",
+      "clause": "first-brick",
+      "conclusion": "The first brick width equals its placement index and is unique, since a smaller candidate would violate firstness of a larger one.",
+      "definitions": "Because new bricks create only top rows and later bricks append on the right, the first brick is the permanent leftmost brick.",
+      "dependencies": "The predicate uses rowsAfter and the fact that each placement adds at most one row without removing any rows.",
+      "hypotheses": "The current row count equals the requested bottom-based row number, while the earlier counts are strictly smaller.",
+      "nonvacuity": "The positive width and the count at the placement stage specify a real row birth in the trajectory.",
+      "quantifiers": "A candidate is a positive brick index and the strict row-count comparison ranges over every earlier stage.",
+      "scope_and_credit": "This gives the meaning of the sequence in the OEIS definition and its offset of one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row one is included and the empty configuration contributes only stage zero, outside the row-index domain.",
+      "clause": "positive-row-totality",
+      "conclusion": "The existence of the witnesses makes both sequence lookups defined throughout the domain of the original conjecture.",
+      "definitions": "The first witness is the brick that starts the given row. Its length indexes the row whose first brick is the second witness.",
+      "dependencies": "The row trajectory and its first-brick predicate determine the witnesses, whose existence is proved by the upstream birth_totality theorem.",
+      "hypotheses": "The sole target guard requires the given row number to be at least one. Each first-brick predicate gives a positive witness.",
+      "nonvacuity": "The frozen target requires existence for every positive row, so the composition cannot be satisfied by leaving either row undefined.",
+      "quantifiers": "Every positive natural row index is quantified universally and the two birth indices are existential witnesses within that scope.",
+      "scope_and_credit": "The original OEIS sequence has positive indexing. The frozen proposition makes its implicit totality explicit within the same problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first witness is at least the row number because each brick creates at most one row. The product is even and the quotient exceeds the row number.",
+      "clause": "composition-identity",
+      "conclusion": "The second witness equals the first witness times the first witness plus three, divided by two, with the original row number subtracted.",
+      "definitions": "The witnesses represent the first value of the sequence and its second iterate, while the quadratic is evaluated at the first value.",
+      "dependencies": "Natural division is exact because the factors have opposite parity. The lower bound on the first width makes natural subtraction exact.",
+      "hypotheses": "The original condition that the intermediate index be a sequence value is realized by the first-brick predicate for the given row.",
+      "nonvacuity": "The first-brick witnesses are positive and unique. The asserted equality therefore concerns the actual two sequence values.",
+      "quantifiers": "The equality is asserted for every positive row and uses the first-brick witnesses for that row and the row indexed by its first width.",
+      "scope_and_credit": "Aleksei Udovenko proposed the identity in the May 7 OEIS comment. Trureturing’s fixed Theorem 1.2 proves the same positive-index equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f45bedfd1f7a89553c65438deaa87d3d2d9547c84fe887438c63eef47f80cde8",
+  "repository": "lean4human/L4H-20261210-231506-4983-UdovenkoGreedyBrickIdentity",
+  "reviewer_operation": "site-review-28gy0JQqhdKrbc6yFs8uZgFbbI2z23MJTwiEFm2spek",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A395531 revision 30 specifies the greedy placement, its starting index and Udovenko’s conjecture for sequence values. The frozen manuscript and Lean target cover initial placement, the highest supported row, the least positive birth stage, the existence of both births at every positive index, and the full composition identity. The related zero-position observation supplies no further proof obligation. Blueprint Theorem 1.2 is a later proof of the same claim.",
+  "source_digest": "198dacecff4db3f2a15441749ba985016d45afe903e89e4e85c4fb1fbc91e973",
+  "target_id": "proposition"
+}
