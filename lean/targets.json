@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-231506-4983-UdovenkoGreedyBrickIdentity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that every positive row gets a first brick and that, for every integer $m\\ge 1$,\n\n$$a(a(m))=\\frac{a(m)\\bigl(a(m)+3\\bigr)}{2}-m.$$\n\nEquivalently, whenever $n=a(m)$, the first brick of row $n$ has length $\\frac{n(n+3)}{2}-m$.",
+          "title": "Udovenko’s greedy-brick identity for OEIS A395531",
+          "value": "Relates two successive applications of the first-brick sequence to a quadratic expression at every positive row index."
+        },
+        "zh": {
+          "statement": "证明每个正整数编号的行都会迎来首块砖，并且对每个整数 $m\\ge 1$，都有\n\n$$a(a(m))=\\frac{a(m)\\bigl(a(m)+3\\bigr)}{2}-m.$$\n\n等价地，只要 $n=a(m)$，第 $n$ 行首块砖的长度就是 $\\frac{n(n+3)}{2}-m$。",
+          "title": "Udovenko 关于 OEIS A395531 的贪心砌砖恒等式",
+          "value": "在每个正整数行号上，用二次式刻画首砖长度数列的两次复合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aleksei Udovenko"
+        ],
+        "locator": "OEIS A395531, revision 30, sequence definition and conjecture comment dated May 7, 2026",
+        "path": "README.md",
+        "prior_credit": "Aleksei Udovenko proposed the conjecture in the OEIS entry contributed by Christian Perfect.",
+        "revision": "69e19b7c1f005e3870624e6587a1552cb571b3ef",
+        "sha256": "198dacecff4db3f2a15441749ba985016d45afe903e89e4e85c4fb1fbc91e973"
+      },
+      "state": "preparing",
+      "target_digest": "7c09fe661a34a0a05f9917546445f4b6df902170e9e2da51bda4b9b84507ee0f"
+    }
+  }
 }
