@@ -24,6 +24,30 @@
           "value": "在每个正整数行号上，用二次式刻画首砖长度数列的两次复合。"
         }
       },
+      "review": {
+        "boundary_cases": "The floor accommodates the first brick and every bottom-row append. Exact fits are allowed, the first row is included, and one new row at most is created per brick.",
+        "correspondence": {
+          "conclusion": "For every positive row the first width exists, the row indexed by that width has a first width, and the second width satisfies the stated quadratic identity.",
+          "correspondence": "Replace the intermediate index in the OEIS comment by the first width in the given row. The two Lean first-brick predicates give the same two lookups, and the quotient and subtraction are exact.",
+          "definitions": "The placement starts empty, uses successive positive widths, seeks the highest fully supported row and appends at the leftmost available position.",
+          "hypotheses": "The original sequence is indexed from one. The target ranges over every positive natural row index and uses the deterministic placement rule.",
+          "reviewer": "site-review-28gy0JQqhdKrbc6yFs8uZgFbbI2z23MJTwiEFm2spek",
+          "scope": "The proposition covers the complete original positive-index conjecture. The related-sequence comment records zero positions, and the Blueprint supplies the later proof.",
+          "source_statement": "The May 7 conjecture comment in revision 30 of OEIS A395531 asks for the quadratic identity whenever the intermediate index is a first-brick length."
+        },
+        "dependencies": "The OEIS definition, generator and offset specify the process. The target uses its own width scan. The fixed upstream proof uses the correspondence between that scan and the capacity trajectory.",
+        "domains": "Brick widths and row numbers are positive integers represented by natural numbers. The placement stage also includes zero to represent the empty wall.",
+        "evidence": {
+          "audit_sha256": "a8c347a244d01dd5c599e370ab0b9077c56246b7f7918611d801bbca18f3a7c7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f45bedfd1f7a89553c65438deaa87d3d2d9547c84fe887438c63eef47f80cde8"
+        },
+        "nonvacuity": "There are no additional configuration assumptions. Both actual row births are required witnesses, and the first row already has its first brick at stage one.",
+        "preparer": "site-publication-69e19b7c1f005e3870624e6587a1552cb571b3ef",
+        "reviewer": "site-review-28gy0JQqhdKrbc6yFs8uZgFbbI2z23MJTwiEFm2spek",
+        "source_sha256": "198dacecff4db3f2a15441749ba985016d45afe903e89e4e85c4fb1fbc91e973",
+        "target_digest": "7c09fe661a34a0a05f9917546445f4b6df902170e9e2da51bda4b9b84507ee0f"
+      },
       "source": {
         "authors": [
           "Aleksei Udovenko"
@@ -34,7 +58,7 @@
         "revision": "69e19b7c1f005e3870624e6587a1552cb571b3ef",
         "sha256": "198dacecff4db3f2a15441749ba985016d45afe903e89e4e85c4fb1fbc91e973"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7c09fe661a34a0a05f9917546445f4b6df902170e9e2da51bda4b9b84507ee0f"
     }
   }
